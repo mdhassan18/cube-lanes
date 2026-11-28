@@ -24,7 +24,7 @@ Git remote and auth, runtimes the project needs, dependencies installed, test ru
 Run the project's tests once (background command, not an agent). Write down the counts and the exact names of tests that already fail before any work ("known failing"). A broken baseline is a fact to record, not to fix now. No tests: write "none".
 
 ## 5. Ask the questions, as options
-AskUserQuestion, at most 4 per round, Recommended first. Ask only what you couldn't read from the repo. Cover all of these (several rounds if needed):
+AskUserQuestion, at most 4 per round, Recommended first. Ask only what you couldn't read from the repo. **Nobody there to answer** (unattended run): don't ask. Write the Recommended value for every key, exactly as listed below (don't swap in a "safer" one), and list each one as assumed in your report. Cover all of these (several rounds if needed):
 - `start_gate`: relaxed (Recommended) / strict
 - `updates`: 30m (Recommended) / 60m / milestones
 - `push_personal_branch`: ask (Recommended) / free
