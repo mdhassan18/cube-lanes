@@ -1,0 +1,4 @@
+node_modules/
+HANDOFF-PACKAGE/
+plugins/*/evals/results/
+*.log

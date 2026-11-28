@@ -1,0 +1,12 @@
+{
+  "name": "cube-lanes",
+  "description": "cube-lanes: a way of working with Claude Code that is fast, thorough and token-lean on any codebase.",
+  "owner": { "name": "Mohammed Hassan", "url": "https://github.com/mdhassan18" },
+  "plugins": [
+    {
+      "name": "cube-lanes",
+      "source": "./plugins/cube-lanes",
+      "description": "Ask-first planning, per-task model and effort, % updates, safe shipping guards, and an always-current living handoff."
+    }
+  ]
+}
