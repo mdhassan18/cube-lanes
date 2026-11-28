@@ -31,8 +31,10 @@ export function buildContext(input, env = process.env) {
     );
   }
 
-  if (setUp && !settings.start_gate) {
-    notes.push("This project has no `start_gate` setting yet: the first time work would start, ask which level (relaxed (Recommended) / strict) and save it in the `## cube-lanes settings` block of the project CLAUDE.md.");
+  if (!settings.start_gate && source !== "resume") {
+    notes.push(
+      "START GATE NOT SET for this folder. Before your first edit, file write or changing command here, even for a small, clear request, STOP: ask which start-gate level the user wants (relaxed (Recommended) / strict), make no change in that turn, then save it as `- start_gate: <level>` under `## cube-lanes settings` in a local CLAUDE.md (git-ignored). Reading and answering are fine without asking. Only if nobody can answer (unattended run): use relaxed and say so."
+    );
   }
   if (!setUp && source !== "compact" && source !== "resume") {
     notes.push("This folder isn't set up for cube-lanes (no settings, no living handoff). If the user starts substantial work here, offer `/cube-lanes:kickoff` once; don't push it for quick questions.");

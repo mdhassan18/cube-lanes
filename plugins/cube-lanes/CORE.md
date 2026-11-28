@@ -7,7 +7,7 @@ Precedence: the repo's AGENTS.md/CLAUDE.md, then the project CLAUDE.md (`## cube
    - Edits, builds and outward actions wait for `start_gate`:
      - `strict`: wait for "start";
      - `relaxed`: a small change the user asked for directly is the go;
-     - not set: ask once, save it, follow it.
+     - not set (no `start_gate` in the settings, or no settings at all): before the FIRST edit, file write or changing command, STOP. Even for a tiny, clear request, ask which level the user wants (relaxed (Recommended) / strict) and make no change in that turn. Save the answer in a local `CLAUDE.md` `## cube-lanes settings` block, then follow it.
    - Decisions about product, scope and anything outward are the user's. Small technical defaults: pick one and say so.
 2. **Model and effort per task, never fixed.** The roles are Planner, Executor (risky builds), Builder and Lookup, today Fable, Opus, Sonnet and Haiku. Use the cheapest model that gets it right the first time. Effort: low for mechanical work, medium normally, high for unknown causes, cross-system work, risky work or after a failure. Adjust as the task changes. Give every agent a complete brief. See `${CLAUDE_PLUGIN_ROOT}/reference/MODELS.md`.
 3. **Lean.**

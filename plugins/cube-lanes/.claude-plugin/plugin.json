@@ -1,6 +1,6 @@
 {
   "name": "cube-lanes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Work fast, thorough and token-lean on any codebase: ask with options and start on 'start', per-task model and effort, % progress updates, safe shipping guards, and a living handoff saved after every turn so a new session or account continues exactly where you left off.",
   "author": { "name": "Mohammed Hassan", "url": "https://github.com/mdhassan18" },
   "homepage": "https://github.com/mdhassan18/cube-lanes",

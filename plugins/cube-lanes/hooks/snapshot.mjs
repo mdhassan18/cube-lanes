@@ -94,12 +94,20 @@ export function ensureExcluded(root) {
   if (prefix === null) return false;
   const gitDir = git(root, ["rev-parse", "--absolute-git-dir"]);
   if (!gitDir) return false;
-  const line = `/${prefix.replace(/\\/g, "/")}${PACKAGE_DIR}/`;
+  const p = prefix.replace(/\\/g, "/");
+  // The package always; local Claude files only while the repo doesn't track them (never hide tracked files).
+  const wanted = [`/${p}${PACKAGE_DIR}/`];
+  for (const [name, pattern] of [["CLAUDE.md", "CLAUDE.md"], ["CLAUDE.local.md", "CLAUDE.local.md"], ["AGENTS.md", "AGENTS.md"], [".claude", ".claude/"]]) {
+    const tracked = git(root, ["ls-files", "--", name]);
+    if (tracked === "") wanted.push(`/${p}${pattern}`);
+  }
   const file = join(gitDir, "info", "exclude");
   const cur = readText(file) || "";
-  if (cur.split(/\r?\n/).includes(line)) return false;
+  const have = new Set(cur.split(/\r?\n/));
+  const add = wanted.filter((l) => !have.has(l));
+  if (!add.length) return false;
   mkdirSync(dirname(file), { recursive: true });
-  appendFileSync(file, `${cur && !cur.endsWith("\n") ? "\n" : ""}# cube-lanes living handoff (local only)\n${line}\n`);
+  appendFileSync(file, `${cur && !cur.endsWith("\n") ? "\n" : ""}# cube-lanes: local-only files\n${add.join("\n")}\n`);
   return true;
 }
 

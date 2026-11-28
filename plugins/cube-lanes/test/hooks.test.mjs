@@ -230,7 +230,11 @@ test("snapshot saves git state of all repos, transcripts, memory, rules; exclude
   assert.ok(existsSync(join(auto, "memory", "note.md")));
   assert.ok(existsSync(join(auto, "rules", "project-CLAUDE.md")));
   assert.ok(JSON.parse(readFileSync(join(auto, "sessions.json"), "utf8"))["sess-1"]);
-  assert.match(readFileSync(join(root, ".git", "info", "exclude"), "utf8"), /\/HANDOFF-PACKAGE\//);
+  const excl = readFileSync(join(root, ".git", "info", "exclude"), "utf8");
+  assert.match(excl, /\/HANDOFF-PACKAGE\//);
+  assert.match(excl, /^\/CLAUDE\.md$/m, "untracked CLAUDE.md is kept out of git");
+  assert.match(excl, /^\/\.claude\/$/m);
+  assert.doesNotMatch(g(root, "status", "--porcelain"), /CLAUDE\.md/);
   assert.doesNotMatch(g(root, "status", "--porcelain"), /HANDOFF-PACKAGE/);
 
   // Incremental transcript copy on the next turn.
@@ -310,12 +314,27 @@ test("session-start: core always; resume instructions only on startup/clear with
   assert.match(buildContext({ source: "compact", cwd: root }, {}), /compacted/);
 });
 
-test("session-start: missing start_gate and not-set-up folders get one short note", async () => {
+test("session-start: missing start_gate gives a hard stop note; set gate gives none", async () => {
   const a = tmp();
   settings(a, "- updates: 30m");
-  assert.match(buildContext({ source: "startup", cwd: a }, {}), /no `start_gate` setting/);
+  assert.match(buildContext({ source: "startup", cwd: a }, {}), /START GATE NOT SET/);
   const b = tmp();
-  assert.match(buildContext({ source: "startup", cwd: b }, {}), /kickoff/);
+  const nb = buildContext({ source: "startup", cwd: b }, {});
+  assert.match(nb, /START GATE NOT SET/);
+  assert.match(nb, /kickoff/);
+  const c = tmp();
+  settings(c, "- start_gate: relaxed");
+  assert.doesNotMatch(buildContext({ source: "startup", cwd: c }, {}), /START GATE NOT SET/);
+});
+
+test("snapshot never hides a CLAUDE.md the repo tracks", async () => {
+  const root = tmp();
+  repo(root);
+  settings(root, "- start_gate: relaxed");
+  g(root, "add", "CLAUDE.md");
+  g(root, "commit", "-q", "-m", "track claude");
+  await snapshot({ cwd: root }, {});
+  assert.doesNotMatch(readFileSync(join(root, ".git", "info", "exclude"), "utf8"), /^\/CLAUDE\.md$/m);
 });
 
 test("session-start hook process emits valid JSON and stays small", async () => {
